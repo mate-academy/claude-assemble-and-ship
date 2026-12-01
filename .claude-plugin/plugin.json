@@ -1,0 +1,6 @@
+{
+  "name": "qa-kit",
+  "version": "0.1.0",
+  "description": "Summarise branch changes for a PR and get a quick code review.",
+  "author": { "name": "sinestetiqua-svg" }
+}
