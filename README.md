@@ -1,48 +1,47 @@
-## Build your first plugin
- 
-This is your workspace for the **Unit 9, Lesson 3** task: assemble a couple of components into a working Claude Code plugin and test it locally.
- 
-### What's in here
- 
-Two ready-made components live in `building-blocks/`:
- 
-- `summarize-changes.md` — a slash command that summarises what changed on a branch
-- `code-reviewer.md` — a subagent that reviews recent changes
-Your job is to organise them into a proper plugin. (Made your own command or subagent earlier in the course? Use those instead — the steps are the same.)
- 
-### Target structure
- 
-```
-.
-├── .claude-plugin/
-│   └── plugin.json            # name + version (the manifest)
-├── commands/
-│   └── summarize-changes.md
-├── agents/
-│   └── code-reviewer.md
-└── README.md                  # what your plugin does
-```
- 
-Remember the one rule that trips people up: **only `plugin.json` goes inside `.claude-plugin/`** — the component folders sit at the root.
- 
-### Steps
- 
-1. Create `.claude-plugin/plugin.json` with a `name` and a `version`. A minimal one looks like:
-```json
-   { "name": "qa-kit", "version": "0.1.0" }
-```
-2. Make the component folders and move the pieces into place: `building-blocks/summarize-changes.md` → `commands/`, and `building-blocks/code-reviewer.md` → `agents/`. Delete the empty `building-blocks/` folder afterwards.
-3. If a component runs a bundled script, reference it through `${CLAUDE_PLUGIN_ROOT}` — never a hardcoded path.
-4. Replace this README with one that describes *your* plugin: what it does, the commands it adds, how to use them.
-5. From the repo root, load it with `claude --plugin-dir .`. Run the command as `/your-plugin:summarize-changes`, and trigger the subagent by asking Claude to review your recent changes (it should reach for `code-reviewer`). Use `/reload-plugins` after edits.
-6. Commit and push.
-7. Open a pull request from your fork into `mate-academy/claude-assemble-and-ship` (base: `main`). Check that the base repository is `mate-academy`, not your own fork. The review starts automatically, and the task is marked as done on the platform once it passes.
+# qa-kit
 
-### How you'll know it's done
- 
-This repo has an automated check — **Validate plugin** — that runs every time you push. It's **red right now**, because there's no plugin yet. As you build, commit and push your work; the check turns **green** once the plugin is structured correctly:
- 
-- `.claude-plugin/plugin.json` exists, is valid JSON, and has a `name`
-- the component folders sit at the root, not inside `.claude-plugin/`
-- at least one component is present
-A green check means the structure is right. To confirm it actually *works*, load the plugin locally with `claude --plugin-dir .` and run each piece — the command by its namespaced name, the subagent by asking for a review.
+A small Claude Code plugin for the bit right before I open a pull request: see what actually changed on my branch, and get a second pair of eyes on it.
+
+## What's in it
+
+| Piece | Type | What it does |
+|---|---|---|
+| `/qa-kit:summarize-changes` | command | Lists every file touched on the branch with one line on what changed in it. Short enough to paste straight into a PR description. |
+| `code-reviewer` | subagent | Reviews the recent changes for bugs, missing error handling and unclear names, and gives a short list grouped by severity (high / medium / low), one sentence per fix. |
+
+## How to use it
+
+Load it from the repo root:
+
+```
+claude --plugin-dir .
+```
+
+**Summarise a branch**
+
+```
+/qa-kit:summarize-changes
+/qa-kit:summarize-changes develop
+```
+
+With no argument it compares against `main`. Pass another branch name if your base is something else. It only gets read-only git (`diff`, `log`, `status`, `branch`) so it can't change anything.
+
+**Get a review**
+
+You don't call the subagent by name, just ask, for example "review my recent changes". Claude hands it to `code-reviewer`, which runs in its own context on Sonnet, so the review doesn't fill up the main conversation.
+
+After editing any of the files, run `/reload-plugins` instead of restarting.
+
+## Layout
+
+```
+.claude-plugin/plugin.json   the manifest (name, version), and the only thing in that folder
+commands/summarize-changes.md
+agents/code-reviewer.md
+```
+
+## Notes on what I changed from the building blocks
+
+- **The reviewer couldn't see the changes.** Its instructions said "look at the recent changes" but it only had `Read`, `Grep` and `Glob`, none of which can run `git diff`. So it would have had to guess which files changed. I gave it `Bash` and told it to stick to read-only git.
+- **The command didn't say what to compare against.** "The current branch" compared to what? It now takes an optional base branch through `$ARGUMENTS` and defaults to `main`.
+- **No bundled scripts.** Neither piece runs a script, so there's nothing that needs `${CLAUDE_PLUGIN_ROOT}` yet. If I add one later it goes under the plugin folder and gets referenced through that variable, never a hardcoded path.
