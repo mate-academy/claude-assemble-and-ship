@@ -1,0 +1,13 @@
+{
+    "name": "my-tools",
+    "owner": {
+        "name": "Sergio Hidalgo"
+    },
+    "plugins": [
+        {
+            "name": "qa-kit",
+            "source": "./",
+            "description": "Commands and agents for cutting a release."
+        }
+    ]
+}
