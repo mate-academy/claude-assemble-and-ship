@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews changed code for bugs and unclear names. Use right after writing or editing code.
+description: MUST BE USED for code review requests. Delegate to this agent whenever the user asks to review recent code changes, check for bugs, missing error handling, or unclear names.
 tools: Read, Grep, Glob
 model: sonnet
 ---
