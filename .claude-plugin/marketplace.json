@@ -1,0 +1,13 @@
+{
+  "name": "qa-tools",
+  "owner": {
+    "name": "Christophe Oger"
+  },
+  "plugins": [
+    {
+      "name": "qa-kit",
+      "source": "./",
+      "description": "Tools for summarizing branch changes and reviewing code quality."
+    }
+  ]
+}
