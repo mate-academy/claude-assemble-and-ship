@@ -1,0 +1,5 @@
+{
+  "name": "qa-kit",
+  "version": "0.1.0",
+  "description": "Two small helpers for pull requests: summarize branch changes and review recent code."
+}
