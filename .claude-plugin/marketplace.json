@@ -1,0 +1,11 @@
+{
+  "name": "my-tools",
+  "owner": { "name": "Test user" },
+  "plugins": [
+    {
+      "name": "release-tools",
+      "source": "./",
+      "description": "Commands and agents for cutting a release."
+    }
+  ]
+}
