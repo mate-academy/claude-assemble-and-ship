@@ -1,0 +1,13 @@
+{
+  "name": "heshanviraj-plugins",
+  "owner": {
+    "name": "heshanviraj"
+  },
+  "plugins": [
+    {
+      "name": "qa-kit",
+      "source": "./",
+      "description": "Summarise your branch changes and review code before opening a pull request."
+    }
+  ]
+}
