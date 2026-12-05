@@ -1,48 +1,47 @@
-## Build your first plugin
- 
-This is your workspace for the **Unit 9, Lesson 3** task: assemble a couple of components into a working Claude Code plugin and test it locally.
- 
-### What's in here
- 
-Two ready-made components live in `building-blocks/`:
- 
-- `summarize-changes.md` — a slash command that summarises what changed on a branch
-- `code-reviewer.md` — a subagent that reviews recent changes
-Your job is to organise them into a proper plugin. (Made your own command or subagent earlier in the course? Use those instead — the steps are the same.)
- 
-### Target structure
- 
+# qa-kit
+
+A small Claude Code plugin for reviewing and describing your own changes before you open a pull request.
+
+## What it adds
+
+| Component | Name | What it does |
+|---|---|---|
+| Slash command | `/qa-kit:summarize-changes` | Lists every file touched on the current branch with a one-line description of what changed. The output is short enough to paste into a pull-request description. It compares against `origin/main` (falling back to the default branch), reports uncommitted changes separately, and only runs read-only git commands (`git diff`, `git status`, `git log`, `git symbolic-ref`). |
+| Subagent | `code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names. Returns a short list grouped by severity (high, medium, low), each item with the file and a one-sentence fix. It reads code (`Read`, `Grep`, `Glob`) and has `Bash` access to find the changes; its instructions limit it to read-only git commands. |
+
+## Structure
+
 ```
 .
 ├── .claude-plugin/
-│   └── plugin.json            # name + version (the manifest)
+│   └── plugin.json            # manifest: name and version
 ├── commands/
 │   └── summarize-changes.md
 ├── agents/
 │   └── code-reviewer.md
-└── README.md                  # what your plugin does
+└── README.md
 ```
- 
-Remember the one rule that trips people up: **only `plugin.json` goes inside `.claude-plugin/`** — the component folders sit at the root.
- 
-### Steps
- 
-1. Create `.claude-plugin/plugin.json` with a `name` and a `version`. A minimal one looks like:
-```json
-   { "name": "qa-kit", "version": "0.1.0" }
-```
-2. Make the component folders and move the pieces into place: `building-blocks/summarize-changes.md` → `commands/`, and `building-blocks/code-reviewer.md` → `agents/`. Delete the empty `building-blocks/` folder afterwards.
-3. If a component runs a bundled script, reference it through `${CLAUDE_PLUGIN_ROOT}` — never a hardcoded path.
-4. Replace this README with one that describes *your* plugin: what it does, the commands it adds, how to use them.
-5. From the repo root, load it with `claude --plugin-dir .`. Run the command as `/your-plugin:summarize-changes`, and trigger the subagent by asking Claude to review your recent changes (it should reach for `code-reviewer`). Use `/reload-plugins` after edits.
-6. Commit and push.
-7. Open a pull request from your fork into `mate-academy/claude-assemble-and-ship` (base: `main`). Check that the base repository is `mate-academy`, not your own fork. The review starts automatically, and the task is marked as done on the platform once it passes.
 
-### How you'll know it's done
- 
-This repo has an automated check — **Validate plugin** — that runs every time you push. It's **red right now**, because there's no plugin yet. As you build, commit and push your work; the check turns **green** once the plugin is structured correctly:
- 
-- `.claude-plugin/plugin.json` exists, is valid JSON, and has a `name`
-- the component folders sit at the root, not inside `.claude-plugin/`
-- at least one component is present
-A green check means the structure is right. To confirm it actually *works*, load the plugin locally with `claude --plugin-dir .` and run each piece — the command by its namespaced name, the subagent by asking for a review.
+Only `plugin.json` lives in `.claude-plugin/`; the component folders sit at the repository root.
+
+## Install and use
+
+Load the plugin from a local checkout (run the command from the repository root):
+
+```
+claude --plugin-dir .
+```
+
+Then:
+
+1. Run `/qa-kit:summarize-changes` on a branch with changes to get a pull-request summary.
+2. Ask Claude to "review my recent changes". It should hand the work to the `code-reviewer` subagent.
+3. After editing a component, run `/reload-plugins` to pick up the changes.
+
+## Validation
+
+The **Validate plugin** GitHub check runs on every push. It checks that `.claude-plugin/plugin.json` exists and has a `name`, that component folders are not inside `.claude-plugin/`, and that at least one component is present. You can run the same check locally:
+
+```
+node .github/scripts/validate-plugin.js
+```
