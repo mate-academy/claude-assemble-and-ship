@@ -1,0 +1,8 @@
+{
+  "name": "qa-kit",
+  "owner": { "name": "Your Name" },
+  "plugins": [
+              { "name": "release-tools", "source": "./", "description": "Commands and agents for cutting a release." }
+             ]
+}
+
