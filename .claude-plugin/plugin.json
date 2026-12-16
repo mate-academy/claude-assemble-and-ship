@@ -1,0 +1,8 @@
+{
+  "name": "qa-kit",
+  "version": "0.1.0",
+  "description": "A small QA kit: summarise what changed on a branch and get a quick code review of recent changes.",
+  "author": {
+    "name": "Eva Becvarova"
+  }
+}
