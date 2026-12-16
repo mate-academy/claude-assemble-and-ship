@@ -45,5 +45,8 @@ No component runs a bundled script, so nothing needs `${CLAUDE_PLUGIN_ROOT}`.
    ```
 
    Claude hands the job to the `code-reviewer` subagent and shows its findings.
+   The reviewer can only read files, so it can't run `git` itself: name the branch
+   or files you want reviewed (for example "compared to main"), and Claude passes
+   the changes along.
 
 After editing any plugin file, run `/reload-plugins` to pick up the changes without restarting.
