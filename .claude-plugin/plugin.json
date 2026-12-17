@@ -1,1 +1,5 @@
-{ "name": "qa-kit", "version": "0.1.0" }
+{
+  "name": "qa-kit",
+  "version": "0.1.0",
+  "description": "Summarizes branch changes with the /qa-kit:summarize-changes command (commands/) and reviews recent code changes with the code-reviewer subagent (agents/)."
+}
