@@ -1,0 +1,5 @@
+{
+  "name": "smelly",
+  "version": "0.1.0",
+  "description": "Summarises branch changes and reviews recent code for bugs and unclear names"
+}
