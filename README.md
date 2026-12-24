@@ -1,3 +1,42 @@
+# qa-kit
+
+A Claude Code plugin that helps you check your work before opening a pull request: it summarises the changes on your branch and reviews recent code.
+
+## What's included
+
+| Component | Type | What it does |
+| --- | --- | --- |
+| `/qa-kit:summarize-changes` | Slash command | Lists each file touched on the current branch with a one-line description, short enough to paste into a pull-request description. |
+| `code-reviewer` | Subagent | Checks recent changes for bugs, missing error handling and unclear names, and returns findings grouped by severity. |
+
+## Usage
+
+From the repository root, load the plugin:
+
+```bash
+claude --plugin-dir .
+```
+
+Then, inside Claude Code:
+
+- Run `/qa-kit:summarize-changes` to get a summary of your branch.
+- Ask Claude to "review my recent changes" to use the `code-reviewer` subagent.
+- Run `/reload-plugins` after editing any plugin file.
+
+## Structure
+
+```
+.
+├── .claude-plugin/
+│   └── plugin.json
+├── commands/
+│   └── summarize-changes.md
+├── agents/
+│   └── code-reviewer.md
+└── README.md
+```
+
+<!--
 ## Build your first plugin
  
 This is your workspace for the **Unit 9, Lesson 3** task: assemble a couple of components into a working Claude Code plugin and test it locally.
@@ -46,3 +85,5 @@ This repo has an automated check — **Validate plugin** — that runs every tim
 - the component folders sit at the root, not inside `.claude-plugin/`
 - at least one component is present
 A green check means the structure is right. To confirm it actually *works*, load the plugin locally with `claude --plugin-dir .` and run each piece — the command by its namespaced name, the subagent by asking for a review.
+
+-->
