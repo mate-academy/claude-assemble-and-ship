@@ -1,0 +1,8 @@
+{
+  "name": "pr-ready",
+  "version": "0.1.0",
+  "description": "Get a branch ready for a pull request: summarise what changed and review the changed code.",
+  "author": {
+    "name": "thedripagency"
+  }
+}
