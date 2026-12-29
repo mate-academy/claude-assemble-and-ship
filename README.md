@@ -49,6 +49,14 @@ Use the code-reviewer agent on what I just changed
 
 ## Installation and usage
 
+Install the plugin from this repository's marketplace in one step:
+
+```
+/plugin install qa-kit --marketplace tsillan/claude-assemble-and-ship
+```
+
+### Local development
+
 From the root of this repository, load the plugin locally:
 
 ```
@@ -62,7 +70,8 @@ After editing any plugin file, run `/reload-plugins` to pick up the changes.
 ```
 .
 ├── .claude-plugin/
-│   └── plugin.json              # plugin manifest (name + version)
+│   ├── plugin.json              # plugin manifest (name + version)
+│   └── marketplace.json         # marketplace listing qa-kit
 ├── commands/
 │   └── summarize-changes.md     # /qa-kit:summarize-changes
 ├── agents/

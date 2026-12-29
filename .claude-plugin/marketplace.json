@@ -1,0 +1,7 @@
+{
+  "name": "my-tools",
+  "owner": { "name": "Timo Sillanpää" },
+  "plugins": [
+              { "name": "qa-kit", "source": "./", "description": "A command to summarise changes on your branch, and a subagent to review recently changed code" }
+             ]
+}
