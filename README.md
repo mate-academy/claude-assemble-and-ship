@@ -36,7 +36,7 @@ claude --plugin-dir /path/to/claude-assemble-and-ship
 **Review your changes.** Ask Claude to use the `code-reviewer` subagent:
 
 ```
-Use the code-reviewer agent to review my recent changes
+Use the qa-kit:code-reviewer agent to review my recent changes
 ```
 
 A plain "Review my recent changes" can also trigger it, but Claude may choose a different reviewer, so name the agent when you want this one.
