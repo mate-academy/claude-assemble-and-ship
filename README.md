@@ -14,7 +14,7 @@ A small Claude Code plugin for the last step before a pull request: it summarise
 Clone the repository and start Claude Code with the plugin loaded:
 
 ```bash
-git clone https://github.com/rodriguezbc/claude-assemble-and-ship.git
+git clone -b qa-kit-plugin https://github.com/rodriguezbc/claude-assemble-and-ship.git
 cd claude-assemble-and-ship
 claude --plugin-dir .
 ```
@@ -33,13 +33,13 @@ claude --plugin-dir /path/to/claude-assemble-and-ship
 /qa-kit:summarize-changes
 ```
 
-**Review your changes.** Ask Claude in plain language, and it hands the work to the `code-reviewer` subagent:
+**Review your changes.** Ask Claude to use the `code-reviewer` subagent:
 
 ```
-Review my recent changes
+Use the code-reviewer agent to review my recent changes
 ```
 
-If Claude reviews the code itself instead, name the subagent: `Use the code-reviewer agent to review my recent changes`.
+A plain "Review my recent changes" can also trigger it, but Claude may choose a different reviewer, so name the agent when you want this one.
 
 ## Structure
 
