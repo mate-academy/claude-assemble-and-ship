@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews changed code for bugs and unclear names. Use right after writing or editing code.
+description: Reviews changed code for bugs and unclear names. Use right after writing or editing code. Pass it the diff or the list of changed files, since it cannot run git.
 tools: Read, Grep, Glob
 model: sonnet
 ---

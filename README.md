@@ -39,6 +39,8 @@ claude --plugin-dir /path/to/claude-assemble-and-ship
 Review my recent changes
 ```
 
+If Claude reviews the code itself instead, name the subagent: `Use the code-reviewer agent to review my recent changes`.
+
 ## Structure
 
 ```
@@ -56,7 +58,7 @@ Review my recent changes
 
 After editing a component, run `/reload-plugins` in Claude Code to pick up the change.
 
-Check the plugin structure with the same script that runs in CI:
+From the repo root, check the plugin structure with the same script that runs in CI:
 
 ```bash
 node .github/scripts/validate-plugin.js
